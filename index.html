@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Permainan Berterima Kasih
+</title>
+
+<style>
+
+body{
+
+font-family:Arial;
+
+background:#F0D9AF;
+
+text-align:center;
+
+padding:30px;
+
+}
+
+.container{
+
+max-width:800px;
+
+margin:auto;
+
+background:#F7EFDC;
+
+padding:30px;
+
+border-radius:20px;
+
+box-shadow:0 4px 10px rgba(0,0,0,.1);
+
+}
+
+h1{
+
+color:#6B4F2A;
+
+}
+
+.question{
+
+font-size:22px;
+
+font-weight:bold;
+
+margin:25px 0;
+
+color:#6B4F2A;
+
+}
+
+button{
+
+display:block;
+
+width:100%;
+
+padding:15px;
+
+margin:10px 0;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+background:#FFEFC9;
+
+font-size:16px;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+background:#EBCB8B;
+
+}
+
+.feedback{
+
+font-size:20px;
+
+margin-top:15px;
+
+font-weight:bold;
+
+}
+
+.correct{
+
+color:green;
+
+}
+
+.wrong{
+
+color:red;
+
+}
+
+#next{
+
+display:none;
+
+background:#D8B27C;
+
+}
+
+#home{
+
+display:none;
+
+background:#C99C60;
+
+color:white;
+
+}
+
+#restart{
+
+display:none;
+
+background:#8FA36B;
+
+color:white;
+
+}
+
+.score{
+
+font-size:20px;
+
+margin-top:15px;
+
+color:#6B4F2A;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+
+🌷 Berterima Kasih kepada Anggota Sekolah
+
+</h1>
+
+<div class="question"
+
+id="question">
+
+</div>
+
+<div id="choices">
+
+</div>
+
+<div class="feedback"
+
+id="feedback">
+
+</div>
+
+<div class="score"
+
+id="score">
+
+</div>
+
+<button id="next">
+
+Soalan Seterusnya ➜
+
+</button>
+
+<button id="restart">
+
+🔄 Main Semula
+
+</button>
+
+<a href="https://kemahiran-belajar.my.canva.site/pendidikan-moral-tahun-3
+"
+target="_top">
+
+<button id="home">
+
+🏠 Kembali ke Canva Website
+
+</button>
+
+</a>
+
+</div>
+
+<script>
+
+const quiz=[
+
+{
+
+q:"Siapakah yang perlu kita ucapkan terima kasih kerana mengajar kita?",
+
+a:["Guru","Pengawal"],
+
+c:0
+
+},
+
+{
+
+q:"Siapakah yang menjaga kebersihan sekolah?",
+
+a:["Pembantu Operasi",
+
+"Murid Tahun 1"],
+
+c:0
+
+},
+
+{
+
+q:"Siapakah yang menyediakan makanan di kantin?",
+
+a:["Pengusaha Kantin",
+
+"Pengawas"],
+
+c:0
+
+},
+
+{
+
+q:"Siapakah yang menjaga keselamatan sekolah?",
+
+a:["Pengawal Keselamatan",
+
+"Ketua Kelas"],
+
+c:0
+
+},
+
+{
+
+q:"Kepada siapa kita berterima kasih kerana membantu di pejabat?",
+
+a:["Pembantu Tadbir",
+
+"Pustakawan"],
+
+c:0
+
+},
+
+{
+
+q:"Siapakah yang membantu murid menghadapi masalah emosi?",
+
+a:["Kaunselor",
+
+"Ketua Pengawas"],
+
+c:0
+
+},
+
+{
+
+q:"Siapakah yang memimpin sekolah?",
+
+a:["Guru Besar",
+
+"Murid"],
+
+c:0
+
+},
+
+{
+
+q:"Siapakah yang membantu menjaga disiplin?",
+
+a:["Pengawas",
+
+"Pengusaha Kantin"],
+
+c:0
+
+},
+
+{
+
+q:"Siapakah yang mengurus perpustakaan?",
+
+a:["Pustakawan",
+
+"Pengawal"],
+
+c:0
+
+},
+
+{
+
+q:"Mengapa kita perlu berterima kasih kepada warga sekolah?",
+
+a:["Menghargai jasa mereka",
+
+"Supaya dipuji"],
+
+c:0
+
+}
+
+];
+
+let current=0;
+
+let score=0;
+
+const question=
+
+document.getElementById("question");
+
+const choices=
+
+document.getElementById("choices");
+
+const feedback=
+
+document.getElementById("feedback");
+
+const next=
+
+document.getElementById("next");
+
+const scoreBox=
+
+document.getElementById("score");
+
+function load(){
+
+feedback.innerHTML="";
+
+choices.innerHTML="";
+
+next.style.display="none";
+
+question.innerHTML=
+
+quiz[current].q;
+
+quiz[current].a.forEach(
+
+(ans,i)=>{
+
+let btn=
+
+document.createElement(
+
+"button");
+
+btn.innerHTML=ans;
+
+btn.onclick=
+
+()=>check(i);
+
+choices.appendChild(btn);
+
+});
+
+}
+
+function check(i){
+
+if(i===quiz[current].c){
+
+feedback.innerHTML=
+
+"✅ Betul! +10 markah";
+
+feedback.className=
+
+"feedback correct";
+
+score+=10;
+
+}
+
+else{
+
+feedback.innerHTML=
+
+"❌ Jawapan kurang tepat";
+
+feedback.className=
+
+"feedback wrong";
+
+}
+
+next.style.display="block";
+
+}
+
+next.onclick=function(){
+
+current++;
+
+if(current<quiz.length){
+
+load();
+
+}
+
+else{
+
+endGame();
+
+}
+
+}
+
+function endGame(){
+
+question.innerHTML=
+
+"🎉 Tahniah!";
+
+choices.innerHTML="";
+
+feedback.innerHTML="";
+
+scoreBox.innerHTML=
+
+"Jumlah Markah: "
+
++score+"/100";
+
+next.style.display="none";
+
+document.getElementById(
+
+"restart"
+
+).style.display="block";
+
+document.getElementById(
+
+"home"
+
+).style.display="block";
+
+}
+
+document.getElementById(
+
+"restart"
+
+).onclick=function(){
+
+location.reload();
+
+}
+
+load();
+
+</script>
+
+</body>
+
+</html>
